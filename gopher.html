@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gopher — Hikvision Installation Experts</title>
+    <meta name="description"
+        content="Professional Hikvision CCTV, IP camera, NVR, and access control installation services. Certified installers, 24/7 support.">
+    <!-- Font Awesome for icons (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ---------- GLOBAL RESET & VARIABLES ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #f9fbfd;
+            color: #1e2b3c;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            width: 100%;
+        }
+
+        /* ---------- TYPOGRAPHY & BUTTONS ---------- */
+        h1,
+        h2,
+        h3,
+        h4 {
+            color: #0b2b4a;
+            letter-spacing: -0.02em;
+            font-weight: 700;
+        }
+
+        .btn-outline {
+            padding: 0.6rem 1.6rem;
+            border: 2px solid #2d7a9b;
+            border-radius: 40px;
+            background: transparent;
+            color: #2d7a9b;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: #2d7a9b;
+            color: white;
+            border-color: #2d7a9b;
+        }
+
+        .btn-primary {
+            background: #2d7a9b;
+            border: 2px solid #2d7a9b;
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 8px 16px -6px rgba(45, 122, 155, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: #1e5e7a;
+            border-color: #1e5e7a;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-dark {
+            background: transparent;
+            border: 2px solid #cbd5e1;
+            color: #1e2b3c;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-outline-dark:hover {
+            border-color: #2d7a9b;
+            background: #f0f6fa;
+        }
+
+        /* ---------- HEADER / NAVIGATION ---------- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #0b2b4a;
+        }
+
+        .logo span {
+            color: #2d7a9b;
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1e2b3c;
+            font-weight: 500;
+            transition: color 0.2s;
+            font-size: 1.05rem;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #2d7a9b;
+        }
+
+        /* ---------- PAGE SECTIONS (each page) ---------- */
+        .page-section {
+            display: none;
+            animation: fade 0.3s ease;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0.3;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* ---------- HERO (Home) ---------- */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 3rem;
+            margin: 3rem 0 5rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-content {
+            flex: 1 1 380px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-highlight {
+            color: #2d7a9b;
+            border-bottom: 4px solid #cbe4f0;
+            display: inline-block;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #3e4f63;
+            margin-bottom: 2.5rem;
+            max-width: 550px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            flex: 1 1 380px;
+            background: linear-gradient(145deg, #e2edf5, #d1e2ed);
+            border-radius: 40px;
+            padding: 1.5rem;
+            box-shadow: 0 30px 30px -20px rgba(0, 20, 30, 0.15);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image i {
+            font-size: 14rem;
+            color: #2d7a9b;
+            opacity: 0.85;
+            filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.05));
+        }
+
+        /* ---------- STATS ---------- */
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            gap: 2rem;
+            margin: 4rem 0;
+            padding: 2rem 0;
+            border-top: 2px solid #e1e9f0;
+            border-bottom: 2px solid #e1e9f0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            flex: 1 1 150px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #0b2b4a;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: #526b7f;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            font-weight: 500;
+        }
+
+        /* ---------- SERVICES & PROJECTS GRID ---------- */
+        .section-header {
+            text-align: center;
+            margin: 4rem 0 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: #526b7f;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0 5rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 28px;
+            padding: 2.2rem 1.8rem;
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #e9f0f6;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 30px 40px -18px rgba(45, 122, 155, 0.2);
+        }
+
+        .service-icon {
+            font-size: 2.6rem;
+            color: #2d7a9b;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: #4e6279;
+            font-size: 0.98rem;
+            line-height: 1.6;
+        }
+
+        /* ---------- ABOUT PAGE ---------- */
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            margin: 4rem 0;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 2 1 400px;
+        }
+
+        .about-text h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            color: #3e4f63;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .about-stats {
+            flex: 1 1 250px;
+            background: white;
+            border-radius: 28px;
+            padding: 2rem;
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e9f0f6;
+        }
+
+        .about-stats .stat-item {
+            text-align: left;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #e1e9f0;
+            padding-bottom: 1rem;
+        }
+
+        .about-stats .stat-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0 5rem;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 28px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e9f0f6;
+        }
+
+        .team-card i {
+            font-size: 3.5rem;
+            color: #2d7a9b;
+            margin-bottom: 1rem;
+        }
+
+        .team-card h4 {
+            margin-bottom: 0.5rem;
+        }
+
+        .team-card p {
+            color: #526b7f;
+            font-size: 0.95rem;
+        }
+
+        /* ---------- PROJECT PAGE ---------- */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0 5rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e9f0f6;
+            transition: transform 0.2s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .project-image {
+            background: linear-gradient(145deg, #e2edf5, #d1e2ed);
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #2d7a9b;
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-info h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .project-info p {
+            color: #526b7f;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e9f0f6;
+            color: #1e5e7a;
+            font-size: 0.8rem;
+            padding: 0.25rem 0.9rem;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+
+        /* ---------- CONTACT PAGE ---------- */
+        .contact-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            margin: 4rem 0 5rem;
+        }
+
+        .contact-info {
+            flex: 1 1 280px;
+            background: white;
+            border-radius: 28px;
+            padding: 2.2rem;
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e9f0f6;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            color: #3e4f63;
+        }
+
+        .contact-item i {
+            font-size: 1.4rem;
+            color: #2d7a9b;
+            width: 2rem;
+        }
+
+        .contact-form {
+            flex: 2 1 400px;
+            background: white;
+            border-radius: 28px;
+            padding: 2.2rem;
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e9f0f6;
+        }
+
+        .contact-form h3 {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #1e2b3c;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border: 2px solid #e1e9f0;
+            border-radius: 16px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+            background: #f9fbfd;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #2d7a9b;
+            outline: none;
+        }
+
+        .form-group textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        /* ---------- CTA BANNER (used on multiple pages) ---------- */
+        .cta-banner {
+            background: linear-gradient(135deg, #0b2b4a 0%, #1d4f6e 100%);
+            border-radius: 48px;
+            padding: 3.5rem 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 4rem 0;
+            color: white;
+        }
+
+        .cta-banner h2 {
+            font-size: 2.2rem;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .cta-banner p {
+            font-size: 1.1rem;
+            opacity: 0.85;
+            max-width: 500px;
+        }
+
+        .btn-light {
+            background: white;
+            border: none;
+            padding: 1rem 2.6rem;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #0b2b4a;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 10px 18px -10px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-light:hover {
+            background: #e9f0f6;
+            transform: scale(1.02);
+        }
+
+        /* ---------- FOOTER ---------- */
+        .footer {
+            padding: 3rem 0 2rem;
+            border-top: 1px solid #d9e2ec;
+            margin-top: auto;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+        }
+
+        .footer-brand p {
+            color: #526b7f;
+            max-width: 280px;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 3.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-column h4 {
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.7rem;
+        }
+
+        .footer-column a {
+            text-decoration: none;
+            color: #526b7f;
+            transition: color 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .footer-column a:hover {
+            color: #2d7a9b;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            color: #526b7f;
+            font-size: 1.3rem;
+            transition: color 0.2s;
+        }
+
+        .social-links a:hover {
+            color: #2d7a9b;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2.5rem;
+            margin-top: 2.5rem;
+            border-top: 1px solid #e1e9f0;
+            color: #6f8aa2;
+            font-size: 0.9rem;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 800px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .navbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+
+            .hero-image i {
+                font-size: 9rem;
+            }
+
+            .cta-banner {
+                padding: 2.5rem 2rem;
+                text-align: center;
+                justify-content: center;
+            }
+
+            .stats {
+                justify-content: center;
+            }
+
+            .stat-item {
+                flex: 1 1 120px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1.2rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-buttons .btn-primary,
+            .hero-buttons .btn-outline-dark {
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-links {
+                gap: 1.2rem;
+            }
+
+            .nav-links a {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- HEADER / NAVIGATION (always visible) -->
+        <header>
+            <nav class="navbar">
+                <div class="logo">Gop<span>her</span></div>
+                <ul class="nav-links">
+                    <li><a href="#" data-page="home" class="active">Home</a></li>
+                    <li><a href="#" data-page="services">Services</a></li>
+                    <li><a href="#" data-page="about">About</a></li>
+                    <li><a href="#" data-page="projects">Projects</a></li>
+                    <li><a href="#" data-page="contact">Contact</a></li>
+                    <li><button class="btn-outline" data-page="contact">Get a quote</button></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- ========== PAGE: HOME ========== -->
+        <section id="home" class="page-section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>
+                        Professional <span class="hero-highlight">Hikvision</span> installation &amp; security solutions
+                    </h1>
+                    <p>
+                        Gopher is a certified Hikvision installer delivering CCTV, IP cameras, NVR/DVR systems,
+                        access control and smart surveillance for homes, businesses and industrial sites.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" data-page="contact">Request a free quote</button>
+                        <button class="btn-outline-dark" data-page="services">Explore services</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <i class="fas fa-video"></i>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">Installations completed</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">99%</span>
+                    <span class="stat-label">Client satisfaction</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">10+</span>
+                    <span class="stat-label">Years of experience</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Support &amp; maintenance</span>
+                </div>
+            </div>
+
+            <!-- mini services preview (optional) -->
+            <div class="section-header">
+                <h2>What we do</h2>
+                <p>End-to-end Hikvision security solutions tailored to your property</p>
+            </div>
+            <div class="services-grid" style="margin-bottom: 2rem;">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-video"></i></div>
+                    <h3>CCTV installation</h3>
+                    <p>Professional Hikvision camera installation with optimal coverage and clean wiring.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-server"></i></div>
+                    <h3>NVR &amp; DVR setup</h3>
+                    <p>Hikvision recorder configuration, storage planning and remote viewing.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-door-open"></i></div>
+                    <h3>Access control</h3>
+                    <p>Hikvision access control, intercoms and smart entry systems.</p>
+                </div>
+            </div>
+
+            <div class="cta-banner">
+                <div>
+                    <h2>Ready to secure your property?</h2>
+                    <p>Let’s talk about your security needs. We usually reply within 2 hours.</p>
+                </div>
+                <button class="btn-light" data-page="contact">Contact us →</button>
+            </div>
+        </section>
+
+        <!-- ========== PAGE: SERVICES ========== -->
+        <section id="services" class="page-section">
+            <div class="section-header">
+                <h2>Our Services</h2>
+                <p>Certified Hikvision installation and surveillance solutions for every property</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-video"></i></div>
+                    <h3>CCTV camera installation</h3>
+                    <p>Professional installation of Hikvision dome, bullet and PTZ cameras with optimal positioning and
+                        tidy cabling.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-server"></i></div>
+                    <h3>NVR &amp; DVR systems</h3>
+                    <p>Hikvision recorder setup, storage sizing, RAID configuration and remote access via Hik-Connect.
+                    </p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-door-open"></i></div>
+                    <h3>Access control</h3>
+                    <p>Hikvision access control, card readers, fingerprint terminals and smart intercom systems.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-wifi"></i></div>
+                    <h3>IP &amp; network configuration</h3>
+                    <p>PoE switches, VLANs, remote viewing and secure network setup for your camera system.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-home"></i></div>
+                    <h3>Smart home security</h3>
+                    <p>Hikvision smart cameras, alarms and intercoms integrated for home automation.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-tools"></i></div>
+                    <h3>Maintenance &amp; repair</h3>
+                    <p>System health checks, firmware updates, lens cleaning and fault diagnosis.</p>
+                </div>
+            </div>
+
+            <div class="cta-banner">
+                <div>
+                    <h2>Need a custom security solution?</h2>
+                    <p>We design systems around your site, budget and risk profile. Let's talk.</p>
+                </div>
+                <button class="btn-light" data-page="contact">Get in touch →</button>
+            </div>
+        </section>
+
+        <!-- ========== PAGE: ABOUT ========== -->
+        <section id="about" class="page-section">
+            <div class="section-header">
+                <h2>About Gopher</h2>
+                <p>We're a team of certified Hikvision installers and security engineers passionate about protecting
+                    what matters most.</p>
+            </div>
+
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Our story</h2>
+                    <p>Founded in 2015, Gopher began with a simple mission: make professional-grade Hikvision
+                        security accessible to homes and businesses. Today, we're a trusted installation partner
+                        for residential, commercial and industrial clients.</p>
+                    <p>We believe in honest advice, clean workmanship and systems that actually work when you need
+                        them. Every installation is tested, documented and supported after handover.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">Installations completed</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">99%</span>
+                        <span class="stat-label">Client satisfaction</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">10+</span>
+                        <span class="stat-label">Years of experience</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Support &amp; maintenance</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 2rem;">
+                <h2>Meet the team</h2>
+                <p>The people behind our success</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card">
+                    <i class="fas fa-user-circle"></i>
+                    <h4>Nsubuga Jotham</h4>
+                    <p>Founder &amp; Lead Installer</p>
+                </div>
+                <div class="team-card">
+                    <i class="fas fa-user-circle"></i>
+                    <h4>Ssekajja Mark</h4>
+                    <p>Security Systems Engineer</p>
+                </div>
+                <div class="team-card">
+                    <i class="fas fa-user-circle"></i>
+                    <h4>Miracle</h4>
+                    <p>CEO</p>
+                </div>
+                <div class="team-card">
+                    <i class="fas fa-user-circle"></i>
+                    <h4>Peter Ssembatya</h4>
+                    <p>Support Technician</p>
+                </div>
+            </div>
+
+            <div class="cta-banner">
+                <div>
+                    <h2>Want to work with us?</h2>
+                    <p>We're always ready for new installations and security projects.</p>
+                </div>
+                <button class="btn-light" data-page="contact">Let's connect →</button>
+            </div>
+        </section>
+
+        <!-- ========== PAGE: PROJECTS ========== -->
+        <section id="projects" class="page-section">
+            <div class="section-header">
+                <h2>Our Projects</h2>
+                <p>A selection of recent Hikvision installations we're proud of</p>
+            </div>
+
+            <div class="project-grid">
+                <div class="project-card">
+                    <div class="project-image"><i class="fas fa-building"></i></div>
+                    <div class="project-info">
+                        <h3>Office building CCTV</h3>
+                        <p>32 Hikvision IP cameras with NVR and remote monitoring for a 6-floor office.</p>
+                        <span class="tag">CCTV Installation</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image"><i class="fas fa-store"></i></div>
+                    <div class="project-info">
+                        <h3>Retail store surveillance</h3>
+                        <p>Hikvision dome cameras and POS integration for a chain of 4 retail outlets.</p>
+                        <span class="tag">Retail Security</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image"><i class="fas fa-home"></i></div>
+                    <div class="project-info">
+                        <h3>Smart home security</h3>
+                        <p>Hikvision cameras, intercom and alarm system integrated into a smart home.</p>
+                        <span class="tag">Smart Home</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image"><i class="fas fa-warehouse"></i></div>
+                    <div class="project-info">
+                        <h3>Warehouse perimeter</h3>
+                        <p>PTZ cameras and license plate recognition for a logistics warehouse.</p>
+                        <span class="tag">Industrial</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image"><i class="fas fa-door-open"></i></div>
+                    <div class="project-info">
+                        <h3>Access control rollout</h3>
+                        <p>Hikvision card readers and fingerprint terminals across 12 doors.</p>
+                        <span class="tag">Access Control</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image"><i class="fas fa-school"></i></div>
+                    <div class="project-info">
+                        <h3>School campus system</h3>
+                        <p>Full campus surveillance with centralized monitoring and mobile access.</p>
+                        <span class="tag">Campus Security</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-banner">
+                <div>
+                    <h2>Have a security project in mind?</h2>
+                    <p>Let’s design the right Hikvision system for your site. Get in touch today.</p>
+                </div>
+                <button class="btn-light" data-page="contact">Start a project →</button>
+            </div>
+        </section>
+
+        <!-- ========== PAGE: CONTACT ========== -->
+        <section id="contact" class="page-section">
+            <div class="section-header">
+                <h2>Contact Us</h2>
+                <p>We'd love to hear from you. Reach out for a free site survey and quote.</p>
+            </div>
+
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Get in touch</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Plot 45, Kampala Road, Kampala, Uganda</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+256 700 123 456</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>hello@Gopher.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Mon–Sat: 8:00 – 18:00</span>
+                    </div>
+                    <div class="social-links" style="margin-top: 2rem;">
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3>Request a quote</h3>
+                    <form onsubmit="event.preventDefault(); alert('Thank you! Your request has been sent (demo).');">
+                        <div class="form-group">
+                            <label for="name">Full name</label>
+                            <input type="text" id="name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email address</label>
+                            <input type="email" id="email" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Service needed</label>
+                            <input type="text" id="subject" placeholder="e.g. CCTV installation for office" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" placeholder="Tell us about your site and security needs..."
+                                required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width: 100%;">Send request</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER (always visible) -->
+        <footer class="footer">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">Gop<span>her</span></div>
+                    <p>Certified Hikvision installation and security solutions for homes and businesses.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#" data-page="about">About us</a></li>
+                            <li><a href="#" data-page="about">Our team</a></li>
+                            <li><a href="#" data-page="projects">Projects</a></li>
+                            <li><a href="#" data-page="contact">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Services</h4>
+                        <ul>
+                            <li><a href="#" data-page="services">CCTV installation</a></li>
+                            <li><a href="#" data-page="services">NVR &amp; DVR setup</a></li>
+                            <li><a href="#" data-page="services">Access control</a></li>
+                            <li><a href="#" data-page="services">Maintenance</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#" data-page="contact">Help center</a></li>
+                            <li><a href="#" data-page="contact">Contact</a></li>
+                            <li><a href="#">Privacy policy</a></li>
+                            <li><a href="#">Terms of service</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="copyright">
+                &copy; 2026 Gopher. All rights reserved.
+            </div>
+        </footer>
+    </div>
+
+    <!-- SIMPLE PAGE SWITCHING SCRIPT -->
+    <script>
+        (function () {
+            // Get all page sections and nav links
+            const pages = document.querySelectorAll('.page-section');
+            const navLinks = document.querySelectorAll('[data-page]');
+
+            function switchPage(pageId) {
+                // Hide all pages
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+                // Show the selected page
+                const targetPage = document.getElementById(pageId);
+                if (targetPage) {
+                    targetPage.classList.add('active');
+                }
+
+                // Update active class on nav links
+                navLinks.forEach(link => {
+                    if (link.dataset.page === pageId) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+
+                // Scroll to top when switching pages
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Attach click handlers to all elements with data-page attribute
+            navLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const pageId = this.dataset.page;
+                    if (pageId) {
+                        switchPage(pageId);
+                    }
+                });
+            });
+
+            // Set default page (home) if no active page is found
+            if (!document.querySelector('.page-section.active')) {
+                switchPage('home');
+            }
+        })();
+    </script>
+</body>
+
+</html>
